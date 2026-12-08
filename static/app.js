@@ -86,9 +86,10 @@ fetch('/assets/banks/catalog.json',{mode:'same-origin',credentials:'same-origin'
   for(const r of Array.isArray(rows)?rows:[]){
     if(typeof r?.key!=='string'||!/^bank-[a-z0-9][a-z0-9-]{0,100}$/.test(r.key)||Object.hasOwn(FACES,r.key))continue;
     FACES[r.key]={label:String(r.label||r.key),bank:String(r.bank||''),aliases:Array.isArray(r.aliases)?r.aliases.map(String):[],...(typeof r.sha256==='string'?{assetVersion:r.sha256.slice(0,12)}:{})};
-    FACE_SEARCH[r.key]=faceQuery([r.key,FACES[r.key].bank,FACES[r.key].label,...FACES[r.key].aliases].join(' '));added=true;
+    FACE_SEARCH[r.key]=faceQuery([r.key,FACES[r.key].bank,FACES[r.key].label,...FACES[r.key].aliases].join(' '));apiFaces[r.key]=r.key;added=true;
   }
-  if(added&&authed)render();
+  // 卡片读取时会把未知卡面换成默认卡面，补进目录后重新读取一次
+  if(added&&authed)void refreshData();
 }).catch(()=>{});
 const PRE={d1:{l:'每日',u:'day',n:1},w1:{l:'每周',u:'week',n:1},m1:{l:'每月',u:'month',n:1},m3:{l:'每季度',u:'month',n:3},m6:{l:'每半年',u:'month',n:6},y1:{l:'每年',u:'year',n:1},multi:{l:'多年（每 N 年）'},custom:{l:'自定义（每 N 天/周/月/年）'}};
 const ICON={
