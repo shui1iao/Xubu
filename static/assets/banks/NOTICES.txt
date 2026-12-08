@@ -1,0 +1,13 @@
+续簿 / 银行卡面图片声明 Bank card artwork notice
+
+本目录的银行卡面图片取自各发卡银行官网公开的产品介绍页面（每张的原始地址、所在页面和 SHA-256 见 catalog.json），
+仅用于在个人记账中标识自己持有的卡片。图片的版权、商标及卡面设计归各发卡银行及其合作方所有，
+不属于本项目 MIT 许可的范围，本项目与任何银行均无合作或授权关系。
+
+如果你是相关权利人并希望移除某张图片，请在 GitHub 仓库提交 issue，我们会尽快删除。
+
+The bank card images in this directory were taken from the issuing banks' public product pages
+(source URL, page and SHA-256 for each file are listed in catalog.json) and are used only to identify
+one's own cards in a personal ledger. Copyright and trademarks in the artwork remain with the issuing
+banks and their partners. They are NOT covered by this project's MIT license, and this project is not
+affiliated with or endorsed by any bank. Rights holders may request removal by opening an issue.

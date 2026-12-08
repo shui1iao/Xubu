@@ -1,0 +1,23 @@
+
+/* ======================= 选中 / 聚焦不加外圈（用户 12-06 要求） ======================= */
+/* 不再出现任何描边光圈或外轮廓；状态只用底色、字色或勾选标记表达 */
+*:focus,*:focus-visible,*:focus-within{outline:none!important}
+input:focus,select:focus,textarea:focus,
+.xp-yr .xp-yr__input:focus,.lib-search:focus,
+#cardFile:focus-visible,input[data-xb-file]:focus-visible{box-shadow:none;border-color:var(--line-2)}
+:is(input,select,textarea)[aria-invalid=true]:focus{box-shadow:none;border-color:var(--bad)}
+.xp-yr .xp-yr__input[aria-invalid="true"]{box-shadow:none}
+.xp-trigger:focus-visible,.xp-trigger[aria-expanded="true"],.xp-combo:focus-within{box-shadow:none;border-color:var(--line-2)}
+.xp-opt.is-active{box-shadow:none}
+/* 分段切换：选中块只有底色和柔和阴影，没有细边 */
+:is(.tab.on,.seg-pick button[aria-pressed=true],.xb-iconpick__tabs [aria-selected=true]){box-shadow:0 1px 3px rgb(14 17 22/.12)}
+/* 订阅卡片：批量勾选只换底色 */
+.subscription-tile:has(.bulk-pick input:checked){border-color:var(--line);box-shadow:var(--sh-card)}
+/* 月历：键盘聚焦与选中都只看数字底色 */
+.mc-d:focus-visible .mc-n{box-shadow:none;background:var(--wash)}
+.mc-d.is-sel:focus-visible .mc-n{background:var(--brand-grad)}
+/* 卡面选择器：选中卡面不加外框，右上角勾标 + 名称变色 */
+.cp-opt[aria-checked=true] .ca{outline:none}
+/* 图标选择：选中只换底色 */
+.xb-iconpick__grid label:has(input:checked){border-color:var(--line)}
+.lib-entry[aria-pressed=true]{border-color:transparent}

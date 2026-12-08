@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="28" height="28" role="img" aria-label="续簿">
+  <!-- 小尺寸（≤28px）：环与横线加粗，账页减为两行，保留金币。 -->
+  <defs>
+    <linearGradient id="xb-gold-s" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3d27a"/>
+      <stop offset="1" stop-color="#b8861a"/>
+    </linearGradient>
+  </defs>
+  <path d="M39.04 18.53A16 16 0 1 1 18.53 8.96" fill="none" stroke="url(#xb-gold-s)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M16.31 2.85L25.58 6.40L20.75 15.07Z" fill="url(#xb-gold-s)" stroke="url(#xb-gold-s)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M17 19H31M17 28H23.5" fill="none" stroke="#fff4d2" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="30.5" cy="28" r="3.6" fill="url(#xb-gold-s)"/>
+</svg>

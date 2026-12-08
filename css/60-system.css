@@ -1,0 +1,203 @@
+
+/* Native controls, with no persisted mode override. */
+:root{color-scheme:light}
+.brand-mark{display:block;flex:none;line-height:0}
+/* =====================================================================
+   续簿 · 深色主题（跟随系统）· 2026-12-06 · Claude
+   放在 style.css 之后加载。只在 prefers-color-scheme: dark 下生效，浅色完全不变。
+   取色：带一点绿的近黑，配钞票绿与金色点缀；
+   层级 = 页面 #0c0f0d < 面板 #141816 < 弹层/浮层 #1a1f1c < 选中凸起 #262c28；
+   绿色按钮、深绿首页汇总、银行/品牌卡面图保持原样，不做全局反色。
+   服务图标保持原色：图标底块在深色下用浅暖灰，避免黑色品牌标志（OpenAI、Cursor 等）消失。
+   ===================================================================== */
+@media (prefers-color-scheme: dark){
+:root{
+  color-scheme:dark;
+  --bg:#0c0f0d;--surface:#141816;--surface-2:#1a1f1c;--raised:#262c28;--field:#0f1311;--tile:#e9ece8;
+  --ink:#eef2ef;--ink-2:#cfd6d1;--muted:#9aa49e;--faint:#6f7973;
+  --line:#262c28;--line-2:#343b36;--wash:#1c211e;--wash-2:#242a26;
+  --brand-ink:#5bd497;--brand-soft:#123222;--brand-tint:#0f2419;--brand-line:#2a6b47;
+  --accent:var(--brand);--accent-ink:var(--brand-ink);--accent-soft:var(--brand-soft);--accent-line:var(--brand-line);
+  --warn:#f2a64c;--warn-soft:#33240f;--warn-line:#6c4b1b;
+  --bad:#ff6f61;--bad-soft:#3a1814;--bad-line:#6f2b23;
+  --trial:#ad91f2;--trial-soft:#261e3c;
+  --ok-soft:var(--brand-soft);
+  --sh-1:0 1px 2px rgb(0 0 0/.4);
+  --sh-card:0 1px 2px rgb(0 0 0/.35);
+  --sh-2:0 2px 4px rgb(0 0 0/.35),0 14px 32px -10px rgb(0 0 0/.7);
+  --sh-3:0 30px 80px -20px rgb(0 0 0/.8),0 0 0 1px var(--line-2);
+  --ring:none;
+  --paper:var(--surface-2);--paper2:var(--wash);--hov:var(--wash);--sel-soft:var(--brand-soft);--acc-soft:var(--brand-soft);
+  --ink2:var(--ink-2);--danger:var(--bad);--danger-soft:var(--bad-soft);--danger-line:var(--bad-line);
+}
+html,body{background:var(--bg)}
+
+/* ---------- 基础控件 ---------- */
+.btn.ghost{background:var(--surface-2);border-color:var(--line-2)}
+.btn.danger{background:transparent}
+.btn.quiet.danger{background:transparent}
+@media(hover:hover){
+  .btn.ghost:hover{background:var(--wash-2);border-color:#45504a}
+  .btn.accent:hover{background:#1a4430}
+  .btn.danger:hover{background:var(--bad-soft)}
+}
+input,select,textarea{background-color:var(--field);border-color:var(--line-2);color:var(--ink)}
+input:hover,select:hover,textarea:hover{border-color:#45504a}
+input:disabled,select:disabled,textarea:disabled{background:var(--wash);color:var(--muted)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%239aa49e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px var(--field) inset;caret-color:var(--ink)}
+code,kbd{background:var(--wash);border-color:var(--line-2);color:var(--ink-2)}
+.note.warn{color:#f5c27e}
+.note.bad,.layer .mb>.err,.layer .mb [role=alert]:not(:empty):not(.cp-message){color:#ffb1a8}
+.note.info,.note.ok{color:var(--brand-ink)}
+
+/* ---------- 复用组件 ---------- */
+:is(.panel,.scard,.mc,.next,.card-expiry){background:var(--surface);border-color:var(--line)}
+:is(.tabs,.seg-pick,.xb-iconpick__tabs){background:var(--wash)}
+:is(.tab.on,.seg-pick button[aria-pressed=true],.xb-iconpick__tabs [aria-selected=true]){background:var(--raised);box-shadow:0 1px 3px rgb(0 0 0/.5)}
+.tab i{background:rgb(255 255 255/.08)}
+.bd.auto{background:var(--wash-2);color:var(--muted)}
+.bd.life{background:#33280f;color:#e7c46d}
+.chip{background:color-mix(in srgb,var(--h) 24%,var(--surface));color:color-mix(in srgb,var(--h) 52%,#fff)}
+.empty svg rect:first-child{fill:var(--brand-soft)}
+.empty svg rect:nth-child(2){fill:var(--surface-2);stroke:var(--brand-line)}
+.empty svg path{stroke:var(--brand-line)}
+
+/* ---------- 登录 / 外壳 ---------- */
+.login{background:radial-gradient(900px 420px at 50% -10%,#0f2a1c,var(--bg) 70%)}
+.hdr{background:rgb(12 15 13/.86);border-bottom-color:var(--line)}
+.nav button:hover{background:none}
+.vh-count{background:var(--wash-2);color:var(--muted)}
+@media (max-width:760px){.tabbar{background:rgb(12 15 13/.94);border-top-color:var(--line)}}
+
+/* ---------- 首页：黑金汇总保持原样，只加一道金色细边与深底分开 ---------- */
+.hero{box-shadow:inset 0 0 0 1px rgb(120 220 160/.16),inset 0 1px 0 rgb(255 240 200/.14),0 24px 48px -28px rgb(0 0 0/.9)}
+.next-b:hover,.next-later button:hover{background:var(--wash)}
+
+/* ---------- 订阅卡片 ---------- */
+.subscription-tile{background:var(--surface);border-color:var(--line)}
+.subscription-tile.tone-bad{border-color:var(--line);background:var(--surface)}
+.subscription-tile.is-off{background:var(--wash)}
+.subscription-tile:has(.bulk-pick input:checked){background:var(--brand-tint);border-color:var(--line);box-shadow:none}
+@media(hover:hover){.subscription-tile:not(.is-off):hover{border-color:var(--line-2);box-shadow:none}}
+
+/* ---------- 服务图标：浅暖灰底块，品牌图标保持原色 ---------- */
+:where(.svc-av,.xb-item__ic,.xb-suggest__ic,.xb-iconpick__thumb,.xb-iconpick__current>[data-xb-current],[data-xb-preview]),
+.msel .svc-av{background:var(--tile)}
+/* 月历里的小图标原本直接落在白底上：深色下给同样的浅底，保持可见 */
+.mc-ev{background:var(--tile);border-radius:4px;padding:1.5px}
+.mc-ev:is([data-status=overdue],[data-status=soon],[data-status=trial])::after{box-shadow:0 0 0 1.5px var(--surface)}
+.mc-ev:is([data-status=paid],[data-status=forecast]){opacity:.45}
+.xb-iconpick__grid label{border-color:var(--line-2)}
+.xb-iconpick__grid label .svc-glyph{background:var(--tile);border-radius:6px;padding:3px;box-sizing:content-box}
+.lib-mark{background:var(--tile);border-radius:7px;padding:3px}
+
+/* ---------- 月历 ---------- */
+.mc{--cbg:var(--surface)}
+[data-status=normal]{--st:#87918b;--st-bg:var(--wash)}
+[data-status=forecast]{--st-bg:var(--surface)}
+.xb-tag[data-status=forecast]::before{background:var(--surface)}
+@media(hover:hover){.mc-d:not(.is-out):not(.is-sel):hover .mc-n{background:var(--wash-2)}}
+.mc-nav button:hover{background:var(--wash)}
+
+/* ---------- 卡包 ---------- */
+.addcard{background:var(--surface);border-color:var(--line-2)}
+.addcard:hover{background:var(--brand-tint)}
+.bank-art{background:var(--wash);box-shadow:inset 0 0 0 1px var(--line)}
+.cfoot .meta b{color:var(--ink)}
+.ca--add{background:var(--wash);border-color:var(--line-2)}
+.cp-opt[aria-checked=true]::after{box-shadow:0 0 0 2px var(--surface-2)}
+@media (max-width:640px){#mBox:has(#cardForm)>.mh::before{background:var(--line-2)}}
+
+/* ---------- 提醒与数据 ---------- */
+.tg-b{background:#0e1210}
+.msg.me{background:#173a26;color:#c4ecd4}
+.msg.bot,.tg-item{background:var(--raised);color:var(--ink-2)}
+.tg-btn:hover{background:#1a4430}
+.backup-form input[type=number]{background:var(--field)}
+
+/* ---------- 统计 ---------- */
+.bar-c i{background:#22412f}
+.bar:hover .bar-c i{background:#2c5a3f}
+.hdr .hdr-out{background:transparent;border-color:transparent}
+.hdr .hdr-out:hover{background:var(--wash)}
+.bar:hover .bar-c{background:var(--wash)}
+.msel .mlist li+li{border-top-color:var(--line-2)}
+.hbars li.is-none .hb-bar i{background:repeating-linear-gradient(135deg,#414a44 0 4px,#262c28 4px 8px)}
+.hbars li.is-none{--bar:#66706a}
+.hb-bar,.bbar{background:var(--wash-2)}
+
+/* ---------- 弹层 / 确认层 / 提示 ---------- */
+.layer{background:rgb(0 0 0/.62)}
+.box,.mh,.mf{background:var(--surface-2)}
+.mh,.mf{border-color:var(--line)}
+.mh [data-act=close]:hover{background:var(--wash)}
+#mBox[data-surface=editor] .mf{box-shadow:0 -8px 16px -12px rgb(0 0 0/.6)}
+.toast{background:var(--raised);color:var(--ink);box-shadow:var(--sh-3)}
+.xb-suggest__btn{background:var(--surface-2);border-color:var(--line-2)}
+.xb-suggest__btn:hover{background:var(--wash)}
+.xb-iconpick{border-color:var(--line-2)}
+
+/* ---------- 自绘下拉 / 日期（xp） ---------- */
+.xp-trigger,.xp-combo{background:var(--field);border-color:var(--line-2)}
+.xp-trigger:hover,.xp-combo:hover{background:var(--field);border-color:#45504a}
+.xp-trigger[aria-expanded="true"],.xp-trigger:focus-visible,.xp-combo:focus-within{background:var(--wash);border-color:var(--line-2)}
+.xp-trigger:disabled{background:var(--wash)}
+.xp-panel{background:var(--surface-2);border-color:var(--line-2);box-shadow:var(--sh-2)}
+.xp-opt.is-active{background:var(--wash-2)}
+.xp-opt[aria-selected="true"]{background:var(--brand-tint)}
+.xp-opt[aria-selected="true"].is-active{background:var(--brand-soft)}
+.xp-day:hover,.xp-iconbtn:hover,.xp-cal__jump:hover,.xp-btn--text:hover{background:var(--wash-2)}
+.xp-yr .xp-yr__input{background:var(--field)}
+.xp-yr .xp-yr__input[aria-invalid="true"]{border-color:var(--bad);box-shadow:none}
+.xp-yr__msg.is-err{color:var(--bad)}
+#cardFile,input[data-xb-file]{background:var(--wash);border-color:var(--line-2)}
+#cardFile::file-selector-button,input[data-xb-file]::file-selector-button{background:var(--surface-2);border-color:var(--line-2);color:var(--ink)}
+
+/* ---------- 图标库（编辑订阅） ---------- */
+.lib-tools{background:var(--surface-2)}
+.lib-search{background:var(--field);border-color:var(--line-2);color:var(--ink)}
+.lib-group{background:var(--wash);border-color:var(--line-2);color:var(--ink-2)}
+.lib-group[data-group=ai]{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-ink)}
+.lib-entry{background:transparent}
+.lib-entry:hover{background:var(--wash)}
+.lib-entry[aria-pressed=true]{background:var(--brand-tint);border-color:transparent}
+.lib-label{color:var(--ink-2)}
+.lib-pager button,.lib-status button,.lib-feedback button{background:var(--surface-2);border-color:var(--line-2);color:var(--brand-ink)}
+.lib-entry.is-skel .lib-mark,.lib-entry.is-skel .lib-label{background:linear-gradient(90deg,var(--wash-2) 25%,var(--wash) 50%,var(--wash-2) 75%);background-size:200% 100%}
+}
+@media (prefers-color-scheme:dark){
+  /* Filled destructive actions retain a solid, high-contrast affordance. */
+  .btn.danger.solid{background:#b52f23;border-color:#b52f23;color:#fff}
+  .tab.alert i{background:#b52f23;color:#fff}
+  input:focus,textarea:focus{border-color:var(--brand)}
+  .lib-group[aria-pressed=true],.lib-status button:hover{background:var(--brand-grad);color:var(--on-brand)}
+  .lib-group[aria-pressed=true]::before{background:var(--on-brand)}
+  @media(hover:hover){.btn.danger.solid:hover{background:#ce3a2c;color:#fff}}
+}
+
+/* Mobile header participates in document flow; desktop and bottom nav unchanged. */
+@media (max-width:760px){.hdr{position:static;top:auto}}
+
+/* ---------- v6 深色：实底面板与重点块 ---------- */
+@media (prefers-color-scheme: dark){
+:root{--surf:var(--surface);--surf-line:rgb(255 255 255/.06)}
+:is(.msel,.mc-sum,.hist){background:var(--surface-2)}
+.bud.is-unset,.hbars .hb-bar,.tg-b{background:var(--surface-2)}
+.toolbar .search input,.toolbar .xp-trigger{background:var(--surface);border-color:transparent}
+.toolbar .search input:hover,.toolbar .xp-trigger:hover{background:var(--surface-2)}
+.toolbar .search input:focus{background:var(--field);border-color:var(--line-2)}
+@media(hover:hover){
+  .subscription-tile:not(.is-off):hover,.soon-i:hover{background:var(--surface-2);box-shadow:0 18px 36px -18px rgb(0 0 0/.9)}
+  :is(.mlist,.rank) button:hover,.xb-item:hover{background:var(--surface-2)}
+}
+.subscription-tile.is-off{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.subscription-tile:has(.bulk-pick input:checked){background:var(--brand-soft)}
+.mc-nav button:hover,.mc-d:not(.is-out):not(.is-sel):hover .mc-n{background:var(--surface-2)}
+.scard:is(.s-forecast,.s-hero){background:radial-gradient(60% 80% at 100% 0%,rgb(47 210 127/.22),transparent 70%),linear-gradient(155deg,#0d3b26 0%,#082a1c 50%,#06231a 100%);box-shadow:inset 0 0 0 1px rgb(120 220 160/.14)}
+.scard:is(.s-forecast,.s-hero) .msel{background:var(--surface-2);color:var(--ink)}
+.scard:is(.s-forecast,.s-hero) .bar-c i{background:rgb(255 255 255/.16)}
+.scard:is(.s-forecast,.s-hero) .bar:hover .bar-c i{background:rgb(255 255 255/.28)}
+.scard:is(.s-forecast,.s-hero) .bar.on .bar-c i{background:var(--gold-hi)}
+.card-expiry{background:var(--warn-soft)}
+}

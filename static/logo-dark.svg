@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="续簿">
+  <!-- 续簿：金色续期环（顺时针箭头）环抱墨色账页横线，末行接一枚金币。透明底，无底板。 -->
+  <defs>
+    <linearGradient id="xb-gold" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6dc8c"/>
+      <stop offset=".55" stop-color="#dcaa36"/>
+      <stop offset="1" stop-color="#a87812"/>
+    </linearGradient>
+  </defs>
+  <path d="M39.97 18.19A17 17 0 1 1 18.19 8.03" fill="none" stroke="url(#xb-gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16.14 2.39L24.77 5.64L20.24 13.67Z" fill="url(#xb-gold)" stroke="url(#xb-gold)" stroke-width="1.6" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fff4d2" stroke-width="3.2" stroke-linecap="round">
+    <path d="M17 17.5H31M17 24H31M17 30.5H24"/>
+  </g>
+  <circle cx="30.5" cy="30.5" r="3" fill="url(#xb-gold)"/>
+</svg>

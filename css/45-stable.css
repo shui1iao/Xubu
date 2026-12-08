@@ -1,0 +1,51 @@
+
+/* ======================= 尺寸稳定：内容或文字变化不改变框和卡片大小 ======================= */
+/* 订阅卡片：每行单行截断，所有卡片同高 */
+.subscription-grid{grid-auto-rows:1fr}
+.subscription-tile .nmt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subscription-tile .nm{flex-wrap:nowrap;overflow:hidden;height:20px;margin-top:6px}
+.subscription-tile .nm:empty{display:flex}
+.subscription-tile .nm>*{flex:none}
+.subscription-tile .amt small,.subscription-tile .due small,.subscription-tile .dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.subscription-tile .fx-original{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subscription-tile-foot{min-height:55px;flex-wrap:nowrap}
+.subscription-tile-foot>.due{min-width:0}
+.subscription-tile-foot>.ops{flex-wrap:nowrap;flex:none}
+.subscription-cards>.bulk-tools [data-act=sub-bulk-toggle]{min-width:76px}
+/* 筛选数量、页头数量：等宽数字，计数变化不挤动 */
+.tab i{min-width:22px;text-align:center}
+.vh-count{min-width:30px;text-align:center}
+/* 首页汇总 */
+.spend-sub,.hero-stats dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 下一笔：“接下来”固定 3 行高度 */
+.next-m small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-later ul{min-height:114px}
+.next-later>span{white-space:nowrap}
+/* 月历：固定 6 周；当天明细固定高度，内容多时在内部滚动 */
+.mc-t small{white-space:nowrap}
+.mc-day{display:flex;flex-direction:column}
+.mc-day>.xb-list{margin:0 -8px;padding:0 8px;overflow-x:hidden}
+.mc-day>.xb-list{max-height:204px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mc-day>.mc-empty{padding:12px 0 4px}
+.xb-item__name,.xb-item__meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-sum{min-height:74px}
+/* 统计：选中月份的明细与构成列表固定高度 */
+.msel .mlist{margin:0 -8px;padding:0 8px;overflow-x:hidden}
+.msel .mlist,.msel>.mc-empty{height:312px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.msel>.mc-empty{display:grid;place-items:center;padding:0}
+.msel-h{white-space:nowrap}
+.s-comp .hbars{min-height:300px}
+.s-comp>.btn{display:flex;margin:12px auto 0}
+.rank{min-height:300px}
+.mlist-m b,.mlist-m small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard-t>b{white-space:nowrap}
+/* 卡包：每张卡的元信息与底栏固定一行 */
+.card-tile-meta{flex-wrap:nowrap;min-height:20px;white-space:nowrap;overflow:hidden}
+.card-tile-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cfoot{min-height:32px}
+/* 提醒页：预览对话固定高度 */
+.tg-b{height:200px;min-height:0;max-height:none;flex:none}
+.tg-item,.msg{flex:none}
+/* 页头按钮/切换：文字切换不改变宽度 */
+.btn.pri.add{min-width:116px}
+.seg-pick button{min-width:64px}

@@ -1,0 +1,39 @@
+# 续簿 Xubu · Docker Compose
+# 用法：cp .env.example .env，填写 ADMIN_PASSWORD 后执行 docker compose up -d
+name: xubu
+
+x-common: &common
+  image: ${XUBU_IMAGE:-ghcr.io/shui1iao/xubu:latest}
+  restart: unless-stopped
+  volumes:
+    - ledger:/app/data
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+
+services:
+  web:
+    <<: *common
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?请先在 .env 中设置 ADMIN_PASSWORD}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      HOST: 0.0.0.0
+      TZ: ${TZ:-Asia/Shanghai}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8080), 3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # 提醒进程：到期提醒、自动顺延、每日备份。网页和它共用同一个数据卷，只运行一个。
+  worker:
+    <<: *common
+    command: [python, worker.py]
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      TZ: ${TZ:-Asia/Shanghai}
+
+volumes:
+  ledger:
