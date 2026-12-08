@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --only-binary=:all: Pillow==13.0.0 webauthn==3.0.1
+      - run: 'pip install --only-binary=:all: Pillow==13.0.0 webauthn==3.0.1'
       - run: python -m unittest discover -s tests -t . -v
       - name: Syntax check front-end scripts
         run: for f in static/app.js static/passkeys.js static/backup-settings.js; do node --check "$f"; done
